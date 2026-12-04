@@ -8,19 +8,19 @@ import { site } from '../site.mjs';
 const recent = (await getWriting(false)).slice(0, 3);
 ---
 <Base>
-  <div class="shell home">
-    <section class="home-row home-intro" aria-labelledby="home-title">
+  <div class="shell page-space home">
+    <section class="page-heading home-intro" aria-labelledby="home-title">
       <div class="home-bio">
         <h1 id="home-title">Hi, Philip here.</h1>
-        <p>{site.bio} A lot of my work starts with a question like “How do you find one useful clip in hours of video?” This is where I share what I tried and what I learned along the way.</p>
+        <p>{site.bio} This is where I share what I’m learning about search and distributed systems.</p>
         <ul class="contact-links home-social" role="list" aria-label="Find me online">
           {site.social.filter(({ url }) => url).map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
         </ul>
       </div>
-      <img class="home-portrait" src="/images/philip-chen.jpeg" alt="Philip Chen" width="800" height="800" />
+      <img class="home-portrait" src="/images/philip-chen-portrait.jpg" alt="Philip Chen" width="480" height="480" />
     </section>
 
-    <section class="home-row home-section" aria-labelledby="recent">
+    <section class="home-section" aria-labelledby="recent">
       <h2 id="recent">Recent writing</h2>
       <div>
         <WritingList entries={recent} />
@@ -28,7 +28,7 @@ const recent = (await getWriting(false)).slice(0, 3);
       </div>
     </section>
 
-    {work.length > 0 && <section class="home-row home-section" aria-labelledby="work">
+    {work.length > 0 && <section class="home-section" aria-labelledby="work">
       <h2 id="work">Talks</h2>
       <ul class="work-list" role="list">
         {work.map(({ title, event, year, description, poster, links }) => (
@@ -38,10 +38,8 @@ const recent = (await getWriting(false)).slice(0, 3);
               <span class="mono">{event} · {year}</span>
             </div>
             <p>{description}</p>
-            <a class="work-poster" href={poster} aria-label="Open the full-size ODSC West speaker poster">
-              <img src={poster} alt="ODSC West speaker poster for Philip Chen’s talk" width="1920" height="1080" loading="lazy" decoding="async" />
-            </a>
             <ul class="work-links" role="list">
+              <li><a href={poster}>Speaker poster</a></li>
               {links.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
             </ul>
           </li>
