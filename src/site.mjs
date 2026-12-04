@@ -5,8 +5,8 @@ export const site = {
   // GitHub Pages supplies SITE_URL. Other hosts can set it or replace the local fallback.
   url: process.env.SITE_URL || 'https://example.com',
   social: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/philipchen32' },
-    { label: 'GitHub', url: '' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/philipchen32/' },
+    { label: 'X', url: 'https://x.com/philipchen300' },
   ],
   email: '',
   newsletterUrl: '',

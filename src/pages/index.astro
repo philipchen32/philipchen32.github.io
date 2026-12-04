@@ -10,11 +10,14 @@ const recent = (await getWriting(false)).slice(0, 3);
 <Base>
   <div class="shell home">
     <section class="home-row home-intro" aria-labelledby="home-title">
-      <h1 id="home-title">{site.name}</h1>
       <div class="home-bio">
-        <p>I write about search, storage, and how distributed systems behave under load.</p>
-        <p>{site.bio}</p>
+        <h1 id="home-title">Hi, Philip here.</h1>
+        <p>{site.bio} A lot of my work starts with a question like “How do you find one useful clip in hours of video?” This is where I share what I tried and what I learned along the way.</p>
+        <ul class="contact-links home-social" role="list" aria-label="Find me online">
+          {site.social.filter(({ url }) => url).map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+        </ul>
       </div>
+      <img class="home-portrait" src="/images/philip-chen.jpeg" alt="Philip Chen" width="800" height="800" />
     </section>
 
     <section class="home-row home-section" aria-labelledby="recent">
@@ -28,13 +31,16 @@ const recent = (await getWriting(false)).slice(0, 3);
     {work.length > 0 && <section class="home-row home-section" aria-labelledby="work">
       <h2 id="work">Talks</h2>
       <ul class="work-list" role="list">
-        {work.map(({ title, year, description, links }) => (
+        {work.map(({ title, event, year, description, poster, links }) => (
           <li class="work-item">
             <div class="work-heading">
               <h3>{title}</h3>
-              <span class="mono">{year}</span>
+              <span class="mono">{event} · {year}</span>
             </div>
             <p>{description}</p>
+            <a class="work-poster" href={poster} aria-label="Open the full-size ODSC West speaker poster">
+              <img src={poster} alt="ODSC West speaker poster for Philip Chen’s talk" width="1920" height="1080" loading="lazy" decoding="async" />
+            </a>
             <ul class="work-links" role="list">
               {links.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
             </ul>
