@@ -27,6 +27,7 @@ const links = [{ label: 'Writing', href: '/writing/' }, { label: 'About', href: 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
     <meta name="theme-color" content="#000000" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -77,5 +78,8 @@ const links = [{ label: 'Writing', href: '/writing/' }, { label: 'About', href: 
         </nav>
       </div>
     </footer>
+    {import.meta.env.PROD && site.cloudflareAnalyticsToken &&
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>
+    }
   </body>
 </html>

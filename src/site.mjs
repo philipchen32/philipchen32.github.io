@@ -10,6 +10,8 @@ export const site = {
   ],
   email: '',
   newsletterUrl: '',
+  cloudflareAnalyticsToken: process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN || '',
+  googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
   // Set both values to opt in to a provider such as Plausible.
   analytics: { scriptUrl: '', domain: '' },
 };
