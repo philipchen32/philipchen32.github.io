@@ -1,18 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro';
-import WritingList from '../../components/WritingList.astro';
-import { getWriting } from '../../lib/writing';
-import { pageMeta } from '../../lib/page-meta';
-const entries = await getWriting();
-const { description } = pageMeta.writing;
+import { site } from '../../site.mjs';
+const canonical = new URL('/', site.url);
 ---
-<Base title="Writing" {description} image="/social/writing.png">
-  <div class="shell page-space">
-    <header class="page-heading">
-      <h1>Writing</h1>
-    </header>
-    <section aria-label="Writing archive">
-      <WritingList entries={entries} heading="h2" />
-    </section>
-  </div>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting to {site.name}</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">home</a>…</p>
+  </body>
+</html>

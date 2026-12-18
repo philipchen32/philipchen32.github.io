@@ -7,7 +7,7 @@ import { site } from '../site.mjs';
 const entries = await getWriting(false);
 const socials = site.social.filter(({ url }) => url);
 ---
-<Base>
+<Base hideFooter>
   <div class="shell page-space home-layout">
     <section class="home-main" aria-labelledby="writing-heading">
       <h1 id="writing-heading" class="section-eyebrow mono">Writing</h1>

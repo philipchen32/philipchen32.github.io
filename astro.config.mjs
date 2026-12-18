@@ -12,7 +12,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/writing/') })],
   markdown: {
     shikiConfig: { theme: 'github-light' },
     processor: unified({

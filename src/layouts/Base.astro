@@ -11,16 +11,16 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
+  hideFooter?: boolean;
   article?: { published: Date; updated?: Date; tags: string[] };
 }
 
 const { title, description = site.description, image = '/social/default.png',
-  imageAlt = title ? `${title} · ${site.name}` : site.name, noindex = false, article } = Astro.props;
+  imageAlt = title ? `${title} · ${site.name}` : site.name, noindex = false, hideFooter = false, article } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url);
 const socialImage = new URL(image, site.url);
 const socials = site.social.filter(({ url }) => url);
-const links = [{ label: 'Writing', href: '/writing/' }];
 ---
 <!doctype html>
 <html lang="en">
@@ -61,9 +61,6 @@ const links = [{ label: 'Writing', href: '/writing/' }];
       <div class="shell header-inner">
         <a class="identity" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>{site.name}</a>
         <nav aria-label="Main navigation">
-          {links.map(({ label, href }) => (
-            <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? (Astro.url.pathname === href ? 'page' : 'location') : undefined}>{label}</a>
-          ))}
           <a href="/rss.xml">RSS</a>
         </nav>
       </div>
@@ -71,7 +68,7 @@ const links = [{ label: 'Writing', href: '/writing/' }];
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
+    {!hideFooter && <footer class="site-footer">
       <div class="shell footer-inner">
         <nav aria-label="Follow and contact">
           <a href="/rss.xml">RSS</a>
@@ -80,7 +77,7 @@ const links = [{ label: 'Writing', href: '/writing/' }];
           {site.newsletterUrl && <a href={site.newsletterUrl}>Subscribe by email</a>}
         </nav>
       </div>
-    </footer>
+    </footer>}
     {import.meta.env.PROD && site.cloudflareAnalyticsToken &&
       <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>
     }
