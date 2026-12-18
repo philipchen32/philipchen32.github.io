@@ -17,18 +17,12 @@ const image = data.draft ? '/social/default.png' : `/social/post/${entry.id}.png
 <Base title={data.title} description={data.description} {image} noindex={data.draft} article={data}>
   <article class="shell article-page">
     <header class="article-header">
-      <a class="back-link mono" href="/writing/">← All writing</a>
       <h1>{data.title}</h1>
-      <p class="article-description">{data.description}</p>
       <div class="article-meta mono">
-        <span>{data.draft ? `Draft · ${data.type}` : data.type}</span>
-        <span>{site.name}</span>
+        {data.draft && <span>Draft</span>}
         <time datetime={data.published.toISOString()}>{formatDate(data.published)}</time>
         {data.updated && <span>Updated <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></span>}
       </div>
-      {data.tags.length > 0 && <ul class="tags" aria-label="Topics" role="list">
-        {data.tags.map((tag) => <li>{tag}</li>)}
-      </ul>}
     </header>
     {data.toc && sections.length > 0 && (
       <nav class="toc" aria-label="On this page">

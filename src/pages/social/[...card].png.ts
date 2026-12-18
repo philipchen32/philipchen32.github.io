@@ -35,26 +35,31 @@ export const GET: APIRoute = async ({ props }) => {
     props: {
       style: {
         width: 1200, height: 630, display: 'flex', flexDirection: 'column',
-        justifyContent: 'center', alignItems: 'flex-start', position: 'relative',
-        fontFamily: 'Inter', color: '#ffffff', background: '#000000',
+        justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative',
+        padding: '64px 84px', boxSizing: 'border-box', fontFamily: 'Inter', color: '#182320', background: '#faf9f6',
       },
       children: [
+        { type: 'div', props: { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width: 1032 }, children: [
+          { type: 'div', props: { style: {
+            width: 56, height: 4, borderRadius: 2, marginBottom: 24,
+            background: '#1c566e',
+          } } },
+          { type: 'div', props: { style: {
+            color: '#5a6662', fontFamily: 'IBM Plex Mono', fontSize: 22, letterSpacing: 0.4,
+            marginBottom: 20,
+          }, children: label } },
+          { type: 'div', props: { style: {
+            fontSize: title.length > 58 ? 54 : 68, fontWeight: 700, lineHeight: 1.12,
+            letterSpacing: -1.8, width: 1020, color: '#182320',
+          }, children: shorten(title, 110) } },
+          { type: 'div', props: { style: {
+            color: '#46524e', fontFamily: 'IBM Plex Mono', fontSize: 22, marginTop: 24,
+            lineHeight: 1.5, width: 920,
+          }, children: shorten(description, 175) } },
+        ] } },
         { type: 'div', props: { style: {
-          marginLeft: 84, width: 74, height: 5, borderRadius: 3, marginBottom: 28,
-          backgroundImage: 'linear-gradient(135deg, #49BCFF 0%, #175FFF 30%, #7F47FF 65%, #C84CFF 100%)',
-        } } },
-        { type: 'div', props: { style: {
-          marginLeft: 84, color: '#a9b0c0', fontFamily: 'IBM Plex Mono', fontSize: 22, letterSpacing: 0.5,
-          marginBottom: 22,
-        }, children: label } },
-        { type: 'div', props: { style: {
-          fontSize: title.length > 60 ? 60 : 78, fontWeight: 700, lineHeight: 1.08,
-          marginLeft: 84, letterSpacing: -2.5, width: 1010,
-        }, children: shorten(title, 110) } },
-        { type: 'div', props: { style: {
-          marginLeft: 84, color: '#a9b0c0', fontFamily: 'IBM Plex Mono', fontSize: 23, marginTop: 28,
-          lineHeight: 1.45, width: 900,
-        }, children: shorten(description, 170) } },
+          color: '#717d79', fontFamily: 'IBM Plex Mono', fontSize: 20, letterSpacing: 0.3,
+        }, children: 'philipychen.com' } },
       ],
     },
   }, {

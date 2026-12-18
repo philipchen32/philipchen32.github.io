@@ -14,7 +14,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [mdx(), sitemap()],
   markdown: {
-    shikiConfig: { theme: 'github-dark-high-contrast' },
+    shikiConfig: { theme: 'github-light' },
     processor: unified({
       rehypePlugins: [
         rehypeSlug,

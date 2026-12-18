@@ -1,11 +1,11 @@
 import { site } from '../site.mjs';
 
 export const pageMeta = {
-  default: { title: site.name, description: site.description, label: 'Engineering notes' },
+  default: { title: site.name, description: site.description, label: 'Search & distributed systems' },
   writing: {
     title: 'Writing',
-    description: 'Articles and short notes on databases, distributed systems, storage, performance and search.',
+    description: 'Articles and notes on search, storage, and distributed systems performance.',
     label: site.name,
   },
-  about: { title: 'About', description: site.bio, label: site.name },
+  about: { title: 'About', description: `${site.bio} ${site.affiliation}`, label: site.name },
 };

@@ -10,13 +10,9 @@ const { entries, heading: Heading = 'h3' } = Astro.props;
       <li class="writing-row">
         <div class="entry-heading">
           <Heading><a href={writingUrl(id)}>{data.title}</a></Heading>
-          <time class="mono" datetime={data.published.toISOString()}>{formatDate(data.published)}</time>
+          <time class="mono" datetime={data.published.toISOString()}>{data.draft ? `Draft · ${formatDate(data.published)}` : formatDate(data.published)}</time>
         </div>
         <p class="entry-description">{data.description}</p>
-        <ul class="entry-meta" aria-label="Type and topics" role="list">
-          <li>{data.draft ? `Draft · ${data.type}` : data.type}</li>
-          {data.tags.map((tag) => <li>{tag}</li>)}
-        </ul>
       </li>
     ))}
   </ul>

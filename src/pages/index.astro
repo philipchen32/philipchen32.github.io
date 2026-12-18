@@ -2,49 +2,28 @@
 import Base from '../layouts/Base.astro';
 import WritingList from '../components/WritingList.astro';
 import { getWriting } from '../lib/writing';
-import { work } from '../lib/work';
 import { site } from '../site.mjs';
 
-const recent = (await getWriting(false)).slice(0, 3);
+const entries = await getWriting(false);
+const socials = site.social.filter(({ url }) => url);
 ---
 <Base>
-  <div class="shell page-space home">
-    <section class="page-heading home-intro" aria-labelledby="home-title">
-      <div class="home-bio">
-        <h1 id="home-title">Hi, Philip here.</h1>
-        <p>{site.bio} This is where I share what I’m learning about search and distributed systems.</p>
-        <ul class="contact-links home-social" role="list" aria-label="Find me online">
-          {site.social.filter(({ url }) => url).map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
-        </ul>
-      </div>
-      <img class="home-portrait" src="/images/philip-chen-portrait.jpg" alt="Philip Chen" width="480" height="480" />
+  <div class="shell page-space home-layout">
+    <section class="home-main" aria-labelledby="writing-heading">
+      <h1 id="writing-heading" class="section-eyebrow mono">Writing</h1>
+      <WritingList entries={entries} heading="h2" />
     </section>
 
-    <section class="home-section" aria-labelledby="recent">
-      <h2 id="recent">Recent writing</h2>
-      <div>
-        <WritingList entries={recent} />
-        {recent.length > 0 && <a class="archive-link" href="/writing/">Writing archive</a>}
-      </div>
-    </section>
-
-    {work.length > 0 && <section class="home-section" aria-labelledby="work">
-      <h2 id="work">Talks</h2>
-      <ul class="work-list" role="list">
-        {work.map(({ title, event, year, description, poster, links }) => (
-          <li class="work-item">
-            <div class="work-heading">
-              <h3>{title}</h3>
-              <span class="mono">{event} · {year}</span>
-            </div>
-            <p>{description}</p>
-            <ul class="work-links" role="list">
-              <li><a href={poster}>Speaker poster</a></li>
-              {links.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
-            </ul>
-          </li>
-        ))}
+    <aside class="home-sidebar" aria-labelledby="sidebar-about">
+      <h2 id="sidebar-about" class="section-eyebrow mono">About</h2>
+      <p>{site.bio}</p>
+      <p>{site.affiliation}</p>
+      <p class="sidebar-more"><a href="/about/">More about me</a></p>
+      <ul class="sidebar-links" role="list" aria-label="Links">
+        {socials.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+        {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+        <li><a href="/rss.xml">RSS</a></li>
       </ul>
-    </section>}
+    </aside>
   </div>
 </Base>
