@@ -211,6 +211,7 @@ h3 { font-size: 1.15rem; font-weight: 620; letter-spacing: -0.02em; }
 /* Standard pages */
 .page-heading { margin-bottom: 2.25rem; max-width: 44rem; }
 .page-heading h1 { margin-bottom: 0.65rem; }
+.page-heading h1:last-child, .about-header h1 { margin-bottom: 0; }
 .page-heading p { color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.12rem); line-height: 1.6; }
 
 /* About page */

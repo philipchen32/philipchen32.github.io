@@ -4,7 +4,7 @@ export const pageMeta = {
   default: { title: site.name, description: site.description, label: 'Search & distributed systems' },
   writing: {
     title: 'Writing',
-    description: 'Articles and notes on search, storage, and distributed systems performance.',
+    description: 'Writing on search, storage, and distributed systems.',
     label: site.name,
   },
   about: { title: 'About', description: `${site.bio} ${site.affiliation}`, label: site.name },

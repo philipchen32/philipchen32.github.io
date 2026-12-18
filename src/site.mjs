@@ -1,8 +1,8 @@
 export const site = {
   name: 'Philip Chen',
-  bio: 'My name is Philip Chen. I write about performance, storage, and distributed systems for search.',
+  bio: 'My name is Philip Chen. I write about search, storage, and distributed systems.',
   affiliation: 'I work on vector search at Zilliz, the company behind Milvus. Before that, I worked on infrastructure performance at Meta, factory software at First Resonance, and search consulting. All opinions are my own.',
-  description: 'Notes and mental models on search, storage, and distributed systems performance.',
+  description: 'Writing on search, storage, and distributed systems.',
   // GitHub Pages supplies SITE_URL. Local fallback uses the canonical production origin.
   url: process.env.SITE_URL || 'https://philipychen.com',
   social: [
