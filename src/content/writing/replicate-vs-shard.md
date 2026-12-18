@@ -41,8 +41,8 @@ Running isolated searches one at a time in Milvus (using Prometheus `process_cpu
 
 | Isolated Milvus Search (1 at a time) | 1 Machine p50 | Split (2 Halves) p50 | Worker CPU / Search |
 | --- | --- | --- | --- |
-| Heavy budget (99.9% recall@10) | 8.20 ms | 6.71 ms (-18%) | 5.90 → 8.34 ms (+41%) |
-| Ordinary budget (~98.6% recall@10) | 3.86 ms | 4.35 ms (+13%) | 2.17 → 3.72 ms (+71%) |
+| Heavy budget (99.9% recall@10) | 8.20 ms | 6.71 ms <span class="delta-good">(-18%)</span> | 5.90 → 8.34 ms <span class="delta-bad">(+41%)</span> |
+| Ordinary budget (~98.6% recall@10) | 3.86 ms | 4.35 ms <span class="delta-bad">(+13%)</span> | 2.17 → 3.72 ms <span class="delta-bad">(+71%)</span> |
 
 On heavy queries run alone, sharding works as advertised and median latency drops, at least when the cluster is empty. The catch is the last column: getting that speedup costs 41% more worker CPU (and on ordinary queries, both p50 and worker CPU get worse).
 
@@ -84,7 +84,7 @@ At 1,440 QPS, the advantage flipped. Two full copies beat the split index on bot
 | --- | --- | --- | --- |
 | One machine | 25.65 ms | 30.08 ms | 1.24 ms |
 | Split index (2 halves) | 22.65 ms | 25.87 ms | 2.19 ms |
-| Two full copies (vs. split) | 10.42 ms (-54%) | 14.97 ms (-42%) | 1.44 ms (-34%) |
+| **Two full copies (vs. split)** | **10.42 ms** <span class="delta-good">(-54%)</span> | **14.97 ms** <span class="delta-good">(-42%)</span> | **1.44 ms** <span class="delta-good">(-34%)</span> |
 
 Once expensive queries saturated a single node, splitting did beat one machine. But compared to the split index, two full copies cut ordinary-search p99 by more than half, lowered expensive p99 by 42%, and used a third less total worker CPU.
 
