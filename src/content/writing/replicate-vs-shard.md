@@ -58,7 +58,7 @@ That CPU gap explains the result in the introduction. On one machine, the search
 
 Turning traffic up under a 28 ms p99 target made the gap unmistakable:
 
-![Bar chart of Milvus max throughput under a 28 ms p99 target at 85 to 89 percent worker CPU: one machine reaches 1,800 QPS, two machines with a split index reach 1,900 QPS (+5%), and two machines with full copies reach 4,000 QPS (2.2x capacity).](/images/replicate-vs-shard/max-throughput-chart.png)
+![Line chart of Milvus 3.0.5 p99 latency versus throughput against a 28 ms target on 1M vectors at roughly 98.5% recall@10: one node passes up to 1,800 QPS before crossing 28 ms at 1,900 QPS, two split nodes pass up to 1,900 QPS (+5%) before crossing at 2,000 QPS, and two full copies stay at 10.2 ms at 2,000 QPS and pass up to 4,000 QPS (2.2x capacity) before crossing at 4,100 QPS.](/images/replicate-vs-shard/throughput-latency-curve.png)
 
 Adding a second machine and splitting the index bought only 5% more capacity (1,800 to 1,900 QPS) because both search workers saturated on duplicated work. Giving that same second machine a full copy more than doubled capacity to 4,000 QPS. OpenSearch showed a similar gulf: splitting the index lowered its passing rate under the target, while two full copies doubled it relative to the split index.
 
@@ -89,6 +89,8 @@ At 1,440 QPS, the advantage flipped. Two full copies beat the split index on bot
 Once expensive queries saturated a single node, splitting did beat one machine. But compared to the split index, two full copies cut ordinary-search p99 by more than half, lowered expensive p99 by 42%, and used a third less total worker CPU.
 
 The bigger surprise was what happened to the expensive searches themselves. When I ran one expensive search at a time, splitting the index won as expected. Under busy mixed traffic, two full copies beat the split index on the expensive searches as well. If I had picked sharding based on that isolated test, I would have shipped the slower setup for every query.
+
+![Slopegraph comparing p99 latency on heavy 16x ef queries in Milvus 3.0.5 between an idle cluster (one query at a time) and real mixed traffic at 1,440 QPS (5% heavy): on an idle cluster, a split index is faster (7.89 ms vs. 9.48 ms for two full copies), but under mixed traffic the lines cross and two full copies finish 42% lower at p99 (14.97 ms vs. 25.87 ms).](/images/replicate-vs-shard/mixed-traffic-crossover.png)
 
 Repeating the same mixed-traffic test in OpenSearch produced the same reversal, only sharper. Splitting had won for isolated expensive queries there too, but under mixed load both one machine and the split index missed the 28 ms target in every run. Two full copies stayed well under the target, finishing expensive searches more than 3× faster at p99 than the split index.
 
