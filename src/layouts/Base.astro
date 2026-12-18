@@ -20,7 +20,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url);
 const socialImage = new URL(image, site.url);
 const socials = site.social.filter(({ url }) => url);
-const links = [{ label: 'Writing', href: '/writing/' }, { label: 'About', href: '/about/' }];
+const links = [{ label: 'Writing', href: '/writing/' }];
 ---
 <!doctype html>
 <html lang="en">
@@ -74,7 +74,6 @@ const links = [{ label: 'Writing', href: '/writing/' }, { label: 'About', href: 
     <footer class="site-footer">
       <div class="shell footer-inner">
         <nav aria-label="Follow and contact">
-          <a href="/about/">About</a>
           <a href="/rss.xml">RSS</a>
           {socials.map(({ label, url }) => <a href={url}>{label}</a>)}
           {site.email && <a href={`mailto:${site.email}`}>Email</a>}
