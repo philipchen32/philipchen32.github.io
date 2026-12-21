@@ -1,19 +1,17 @@
 ---
-title: "I added a second database node. Why didn't my slowest searches get faster?"
+title: "Why adding a replica halved my vector search p99 and sharding didn't"
 description: Replicate when you can, shard when you must. Why splitting an index hurt p99 tail latency and left throughput flat in Milvus and OpenSearch.
 published: 2026-12-18
 tags: [Performance, Distributed Systems]
 ---
 
-*Replicate when you can, shard when you must.*
-
-When you stand up a database cluster, [sizing tools](https://milvus.io/tools/sizing) can get you surprisingly far on capacity. You plug in your data counts, dimensions, and index type, and out comes a rough spec for RAM, CPU and node count. You spin it up, fire off a test query, and it comes back under 30 milliseconds. Feels solid.
+When you stand up a database cluster, [sizing tools](https://milvus.io/tools/sizing) can get you surprisingly far on capacity. You plug in your vector count and index type, and out comes a rough spec for RAM and node count. You spin it up, run a test query, and it comes back under 30 milliseconds.
 
 Then you launch and production traffic shoots up. Throughput hits a ceiling, p99 spikes from milliseconds to seconds, and now you're staring at the questions the sizing calculator never answered. Do you add more machines to split the index further? Adding replicas means paying 2x the memory, and isn't replication mostly for failover anyway?
 
-So you reach for the obvious fix: add nodes and shard the index. Splitting the data across more machines *feels* like it should make searches faster, so it's frustrating when p99 barely improves. And because changing shard layout is painful, plenty of teams over-shard up front just to be safe.
+So you reach for the obvious fix: add nodes and shard the index. Splitting the data across more machines feels like it should make searches faster, so it's frustrating when p99 barely improves. And because changing shard layout is painful, plenty of teams over-shard up front just to be safe.
 
-To see what's actually going on under load, forget the 20-node cluster for a minute. Assume your data already fits on one machine, and you get a second one. What actually happens when you spend that machine on splitting the index versus keeping a second copy?
+To see what's going on under load, forget the 20-node cluster for a minute. Assume your data already fits on one machine, and you get a second one. What happens when you spend that machine on splitting the index versus keeping a second copy?
 
 ![Two two-node index layouts: a split index where Search 1 fans out to Node 1 (A, B) and Node 2 (C, D) and merges results, versus two full copies where Search 1 hits Node 1 and Search 2 hits Node 2 independently.](/images/replicate-vs-shard/layout-comparison.png)
 
@@ -23,7 +21,7 @@ I tested both layouts in Milvus with one million vectors at 1,440 searches per s
 - 2 machines, split (2 x 500k): 20.17 ms p99
 - 2 machines, full copies (2 x 1M): 9.10 ms p99
 
-Adding a second machine to split the index did nothing for tail latency, and in fact it got slightly slower than staying on one box. Worse, when I pushed traffic higher under a fixed p99 target, splitting the index barely moved Milvus' sustainable throughput (and in OpenSearch, actually lowered it). Keeping two full copies cut p99 in half, and had significant headroom to spare.
+Adding a second machine to split the index did nothing for tail latency, and in fact it got slightly slower than staying on one box. Worse, when I pushed traffic higher under a fixed p99 target, splitting the index barely moved Milvus' sustainable throughput (and in OpenSearch, even lowered it). Keeping two full copies cut p99 in half, with spare capacity.
 
 On paper, that feels backwards. Splitting an index in half means each machine searches half as many vectors, so why did adding a whole machine hurt tail latency and leave peak throughput flat or lower?
 
@@ -56,7 +54,7 @@ Splitting finishes Search 1 fastest (6 ms), but Search 2 still has to wait becau
 
 That CPU gap explains the result in the introduction. On one machine, the search worker ran around 81% CPU (19.55 ms p99). Splitting across two machines added so much work per search that both workers still sat near 72% CPU (20.17 ms p99). Two full copies dropped each worker to 45% CPU, cutting p99 in half to 9.10 ms.
 
-Turning traffic up under a 28 ms p99 target made the gap unmistakable:
+Turning traffic up under a 28 ms p99 target made the gap clear:
 
 ![Line chart of Milvus 3.0.5 p99 latency versus throughput against a 28 ms target on 1M vectors at roughly 98.5% recall@10: one node passes up to 1,800 QPS before crossing 28 ms at 1,900 QPS, two split nodes pass up to 1,900 QPS (+5%) before crossing at 2,000 QPS, and two full copies stay at 10.2 ms at 2,000 QPS and pass up to 4,000 QPS (2.2x capacity) before crossing at 4,100 QPS.](/images/replicate-vs-shard/throughput-latency-curve.png)
 
